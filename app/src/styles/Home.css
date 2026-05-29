@@ -1,0 +1,27 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  display: grid;
+  flex-wrap: nowrap;
+}
+.go-chat-btn {
+  text-align: center;
+  font-size: 18px;
+  margin: auto;
+  margin-top: 30px;
+  text-decoration: none;
+  cursor: pointer;
+  background-color: #05e800;
+  padding: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  border-radius: 15px;
+  box-shadow: 0px 4px 15px #a5a5a5;
+}
+.go-chat-btn:hover {
+  filter: brightness(0.95);
+}

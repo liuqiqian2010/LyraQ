@@ -1,0 +1,72 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.chat-box-container {
+  display: flex;
+}
+.server-list {
+  background: #EFEFEF;
+  padding: 15px;
+  min-height: 500px;
+  border-radius: 18px;
+  margin-right: 20px;
+  box-shadow: 0px 8px 25px #aaa
+}
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  background: #EFEFEF;
+  min-width: 600px;
+  min-height: 500px;
+  border-radius: 18px;
+  padding: 15px;
+  position: relative;
+  box-shadow: 0px 8px 25px #aaa
+}
+.input-box {
+  margin-top: auto;
+  padding: 12px 30px 12px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+.input-box:focus {
+  outline: none;
+  border-color: #4dc6db;
+}
+.send-button {
+  position: absolute;
+  right: 25px;
+  bottom: 20px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.msg-container {
+  height: 500px;
+  overflow-y: auto;      /* 出现纵向滚动条 */
+  display: flex;
+  flex-direction: column;
+}
+.msg-pop {
+  display: grid;
+  grid-template-columns: 35px 12px 1fr;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+}
+.user-icon {
+  height: 35px;
+  width: auto;
+  border-radius: 20px;
+}
+.msg-ifmt {
+  font-size: 14px;
+  color: #555;
+}
+.msg-content {
+  font-size: 20;
+}
