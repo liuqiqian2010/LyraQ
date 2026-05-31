@@ -9,6 +9,16 @@
   "scripts": {
     "test": "node index.js"
   },
+  "bin": "index.js",
+  "pkg": {
+    "assets": [
+      "node_modules/better-sqlite3/**/*.node",
+      "node_modules/bindings/**/*",
+      "node_modules/file-uri-to-path/**/*"
+    ],
+    "targets": ["node22-win-x64"],
+    "outputPath": "dist"
+  },
   "dependencies": {
     "better-sqlite3": "^12.10.0",
     "express": "^5.2.1",

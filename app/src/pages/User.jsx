@@ -1,32 +1,28 @@
 import Header from "../layout/Header.jsx";
-
+import '../styles/User.css'
+import {useNavigate} from "react-router-dom";
 
 function User() {
-  const username = localStorage.getItem("username");
-  const userInfo = localStorage.getItem("userInfo");
+  const userInfo = JSON.parse(localStorage.getItem("userInfo") || '{}')
 
-  // const props = {
-  //   beforeUpload: (file) => {
-  //     console.log('Selected file:', file);
-  //     return false; // 阻止自动上传，改为手动提交
-  //   },
-  //   onRemove: (file) => {
-  //     console.log('Removed file:', file);
-  //   },
-  // };
-  console.log(userInfo.icon)
+  const navigate = useNavigate();
+
+  const logout = () => {
+    localStorage.removeItem("userInfo");
+    localStorage.removeItem("token");
+    navigate('/')
+  }
 
   return (
-    <div style={{display: 'flex', flexDirection: 'column'}}>
+    <div style={{display: 'flex', flexDirection: 'column', backgroundColor: '#F5F9FF'}}>
       <Header />
       <div style={{display: 'grid', justifyContent: 'center', alignContent: 'center', marginTop: '100px'}}>
-        <div className='user-infromation-container'>
+        <div className='user-ifmt-box'>
           <p>头像</p> <i></i> <img src={`http://localhost:3001/api/files/user-icons/default.bmp`} alt=""/>
-          <p>昵称</p> <i></i> <input type="text" value={username}/>
-          <p>ID</p> <i></i> <p>...</p>
-          <p></p>
-          <button type='reset'>取消</button> <button type='submit'>保存</button>
-          <button>退出登录</button>
+          <p>昵称</p> <i></i> <div className='left-element'>{userInfo.username}</div>
+          <p>ID</p> <i></i> <div className='left-element'>...</div>
+          <p></p> <p></p> <p></p>
+          <p></p> <button className='logout-button' onClick={logout}>退出登录</button> <p></p>
 
         </div>
       </div>

@@ -1,7 +1,8 @@
 import Header from '../layout/Header';
 import '../styles/Chat.css'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.svg'
 import userIcon from '../assets/default.png'
+import serverIcon from '../assets/chat-server-logo.svg'
 import { useEffect, useState, useRef } from 'react';
 import io from 'socket.io-client';
 import ReactMarkdown from 'react-markdown';
@@ -27,13 +28,12 @@ function transformTime(timestamp) {
   return cnTime.toISOString().slice(0, 19).replace('T', ' ');
 }
 
-
 function Chat() {
   
   const userInfo = JSON.parse(localStorage.getItem("userInfo") || '{}')
 
   const [msgs, setMsgs] = useState(new Map([
-    ['1779773602', {username: 'ababa', content: 'ababab'}]
+    ['1779773602', {username: '示例', content: '请输入文本'}]
   ]))
 
   const [inputValue, setInputValue] = useState('');
@@ -42,6 +42,7 @@ function Chat() {
     if (!inputValue.trim()) return;
     socket.emit('chatMessage', inputValue);
     setInputValue('');
+    scrollToBottom()
   };
 
   const msgContainerRef = useRef(null);
@@ -75,7 +76,7 @@ function Chat() {
         });
       });
       setMsgs(map);
-      scrollToBottom();
+      // scrollToBottom();
     });
 
     socket.on('chatMessage', (msg) => {
@@ -94,21 +95,28 @@ function Chat() {
       socket.off('history');
     };
   }, [userInfo])
+  useEffect(scrollToBottom)
 
   return (
-    <div style={{display: 'flex', flexDirection: 'column'}}>
+    <div style={{display: 'flex', flexDirection: 'column', backgroundColor: '#F5F9FF'}}>
       <Header />
 
       <div style={{display: 'grid', justifyContent: 'center', alignContent: 'center', marginTop: '100px'}}>
         <div className="chat-box-container">
-          <div className="server-list">
-            <img src={logo} alt="" style={{height: 40, width: 'auto'}} />
+          <div className="server-list-box">
+            <img src={logo} alt="" style={{height: 40, width: 'auto', margin: '15px 10px'}} />
+            <div className='server-list'>
+              <div className='server-icon'>
+                <img src={serverIcon} alt="默认服务器" style={{width: '40px', height: 'auto'}}/>
+              </div>
+
+            </div>
           </div>
           <div className="chat-box">
             <div className='msg-container' ref={msgContainerRef}>
               {[...msgs].map(([timestamp, msg]) => 
               <div className='msg-pop' key={timestamp}>
-                <img src={userIcon} className='user-icon'/> <i></i>
+                <img src={userIcon} className='user-icon' alt=''/> <i></i>
                 <div style={{maxWidth: '500px', wordWrap: 'break-word'}}>
                   <div className='msg-ifmt'> {msg.username} • {transformTime(timestamp)} </div>
                   <div className='msg-content'>
@@ -117,6 +125,7 @@ function Chat() {
                 </div>
               </div>
               )}
+              {() => scrollToBottom()}
               {/* <div ref={msgContainerRef } /> */}
             </div>
 
@@ -127,8 +136,8 @@ function Chat() {
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
             />
-            <button className='send-button' onClick={sendMessage}>
-              <i className="fa-solid fa-paper-plane"></i>
+            <button className='send-button' onClick={sendMessage} style={{background: (inputValue.trim())?'#2A7DE1':'#B0C8F0'}}>
+              <i className="fa-solid fa-paper-plane" style={{fontSize: '16px'}}></i>
             </button>
           </div>
         </div>

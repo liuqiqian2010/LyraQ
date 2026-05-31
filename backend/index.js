@@ -1,10 +1,22 @@
+const path = require('path');
+const fs = require('fs');
+
+// 获取可写入的根目录（pkg 环境下指向 exe 所在目录，否则保持原样）
+function getWritableDir() {
+  if (process.pkg) {
+    // pkg 打包后，process.execPath 是 exe 的真实路径
+    return path.dirname(process.execPath);
+  } else {
+    // 开发环境下，使用当前工作目录
+    return process.cwd();
+  }
+}
+
 const express = require('express');
 const cors = require('cors');
 const { Database } = require('sqlite3').verbose();
 const jwt = require('jsonwebtoken');
 const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
 
 const app = express();
 app.use(cors());
@@ -17,8 +29,12 @@ app.use('/api/files', express.static(path.join(__dirname, 'uploads')));
 const SECRET_KEY = 'react-login-secret-2026';
 
 // 文件夹初始化
-const uploadDir = path.join(__dirname, 'uploads');
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir);
+const baseDir = process.pkg ? path.dirname(process.execPath) : __dirname;
+const uploadDir = path.join(baseDir, 'uploads');
+
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
 
 // 文件上传配置
 const storage = multer.diskStorage({
@@ -82,7 +98,7 @@ app.post('/api/register', (req, res) => {
 app.post('/api/login', (req, res) => {
   const { username, password } = req.body;
   db.get('SELECT * FROM users WHERE username=? AND password=?',[username,password],(_,row)=>{
-    if(!row) return res.json({success:false,msg:'账号密码错误'});
+    if(!row) return res.json({success:false,msg:'账号或密码错误'});
     const token = jwt.sign({userId:row.id,username:row.username},SECRET_KEY,{expiresIn:'2h'});
     res.json({
       success:true,
@@ -101,7 +117,7 @@ app.get('/api/user/info', authMiddleware, (req, res) => {
   });
 });
 
-// 【新增】修改头像接口
+// 修改头像接口
 app.post('/api/user/updateIcon', authMiddleware, upload.single('avatar'), (req, res) => {
   if(!req.file) return res.status(400).json({success:false,msg:'请上传图片'});
   const iconUrl = `/api/files/${req.file.filename}`;

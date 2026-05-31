@@ -56,42 +56,44 @@ function Signup() {
     }
 };
 
-  return (<>
-    <Header />
-    <div style={{display: 'grid', justifyContent: 'center', alignContent: 'center', height: '100vh'}}>
-      <div className="form-container">
-        <div className="form-box">
-          <div className="form-header">
-            <h1>欢迎</h1>
-            注册新账号
+  return (
+    <div style={{ display: "flex", flexDirection: "column", backgroundColor: "#F5F9FF" }}>
+      <Header />
+      <div style={{display: 'grid', justifyContent: 'center', alignContent: 'center', height: '100vh'}}>
+        <div className="form-container">
+          <div className="form-box">
+            <div className="form-header">
+              <h1>欢迎</h1>
+              注册新账号
+            </div>
+
+            {error && <p className="error-text">{error}</p>}
+
+            <form onSubmit={handleSubmit}>
+              <div className="form-group">
+                <i className="fas fa-user input-icon"></i>
+                <input type="text" id="username" placeholder="用户名" className="form-control" value={form.username} onChange={handleChange}/>
+              </div>
+              <div className="form-group">
+                <i className="fas fa-lock input-icon"></i>
+                <input type="password" id="password" placeholder="密码" className="form-control" value={form.password} onChange={handleChange}/>
+                {/*<button className="toggle-password" id="togglePassword" onClick={() => null}>*/}
+                {/*  <i className="fas fa-eye"></i> /!*查看密码*!/*/}
+                {/*</button>*/}
+              </div>
+              <div className="form-group">
+                <i className="fas fa-lock input-icon"></i>
+                <input type="password" id="confirmPwd" placeholder="重复密码" className="form-control" value={form.confirmPwd} onChange={handleChange}/>
+              </div> <br />
+              <div className="form-opinion">
+                <button type="submit" className="submit-button">注 册</button>
+              </div>
+            </form>
           </div>
-
-          {error && <p className="error-text">{error}</p>}
-
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <i className="fas fa-user input-icon"></i>
-              <input type="text" id="username" placeholder="用户名" className="form-control" value={form.username} onChange={handleChange}/>
-            </div>
-            <div className="form-group">
-              <i className="fas fa-lock input-icon"></i>
-              <input type="password" id="password" placeholder="密码" className="form-control" value={form.password} onChange={handleChange}/>
-              {/*<button className="toggle-password" id="togglePassword" onClick={() => null}>*/}
-              {/*  <i className="fas fa-eye"></i> /!*查看密码*!/*/}
-              {/*</button>*/}
-            </div>
-            <div className="form-group">
-              <i className="fas fa-lock input-icon"></i>
-              <input type="password" id="confirmPwd" placeholder="重复密码" className="form-control" value={form.confirmPwd} onChange={handleChange}/>
-            </div> <br />
-            <div className="form-opinion">
-              <button type="submit" className="submit-button">注 册</button>
-            </div>
-          </form>
         </div>
       </div>
     </div>
-  </>)
+  )
 }
 
 export default Signup;

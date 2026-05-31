@@ -1,3 +1,26 @@
+// 只在打包后的 exe 中执行这段路径修补
+if (process.pkg) {
+  const path = require('path');
+  const fs = require('fs');
+
+  // 获取 exe 所在的真实目录
+  const exeDir = path.dirname(process.execPath);
+  // 期望资源被提取到的 node_modules 目录（pkg 默认行为）
+  const nodeModulesDir = path.join(exeDir, 'node_modules');
+
+  // 如果 node_modules 目录不存在，手动创建（某些 pkg 版本不会自动建）
+  if (!fs.existsSync(nodeModulesDir)) {
+    fs.mkdirSync(nodeModulesDir, { recursive: true });
+  }
+
+  // 将真实路径添加到 NODE_PATH 环境变量，并刷新 module 的搜索路径
+  process.env.NODE_PATH = nodeModulesDir;
+  require('module').Module._initPaths();
+
+  // 可选：打印路径以便调试（打包后可注释）
+  console.log('NODE_PATH set to:', process.env.NODE_PATH);
+}
+
 const express = require('express');
 const Database = require('better-sqlite3');
 const http = require('http');

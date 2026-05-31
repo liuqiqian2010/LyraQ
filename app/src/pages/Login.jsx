@@ -40,7 +40,7 @@ function Login() {
   };
 
   return (
-      <>
+      <div style={{ display: "flex", flexDirection: "column", backgroundColor: "#F5F9FF" }}>
         <Header />
         <div style={{display: 'grid', justifyContent: 'center', alignItems: 'center', height: '100vh'}}>
           <div className="form-container">
@@ -83,7 +83,7 @@ function Login() {
             </div>
           </div>
         </div>
-      </>
+      </div>
   )
 }
 

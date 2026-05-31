@@ -3,24 +3,19 @@
   padding: 0;
   box-sizing: border-box;
 }
-body {
-  display: grid;
-  flex-wrap: nowrap;
-}
 .go-chat-btn {
   text-align: center;
   font-size: 18px;
-  margin: auto;
-  margin-top: 30px;
+  margin: 30px auto auto;
   text-decoration: none;
   cursor: pointer;
-  background-color: #05e800;
+  background-color: #2A7DE1;
   padding: 12px;
   font-weight: 600;
-  color: #ffffff;
+  color: #F5F9FF;
   transition: all 0.3s ease;
   border-radius: 15px;
-  box-shadow: 0px 4px 15px #a5a5a5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);  cursor: pointer;
 }
 .go-chat-btn:hover {
   filter: brightness(0.95);
