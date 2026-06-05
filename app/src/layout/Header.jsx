@@ -16,13 +16,13 @@ function Header() {
       </div>
       {/* 导航栏 */}
       <div className='nav' style={{display: 'flex', justifyContent: 'space-evenly'}}>
-        <Link to="" className='nav-button'>
+        <Link to="/discovery" className='nav-button'>
           <i className="fa-regular fa-compass header-icon"></i>&nbsp; 发现
         </Link>
-        <Link to="/download" className='nav-button'>
+        <a href="https://github.com/liuqiqian2010/LyraQ" className='nav-button'>
           <i className="fa-solid fa-download header-icon"></i>&nbsp; 下载
-        </Link>
-        <Link to="" className='nav-button'>
+        </a>
+        <Link to="/document" className='nav-button'>
           <i className="fa-regular fa-file header-icon"></i>&nbsp; 文档
         </Link>
       </div>

@@ -1,4 +1,4 @@
 @echo off
 cd run
-./run.exe
+run.exe
 pause

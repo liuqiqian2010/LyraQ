@@ -9,6 +9,8 @@ import NotFound from './pages/NotFound.jsx'
 import Chat from './pages/Chat.jsx'
 import ProtectedRoute from './layout/ProtectedRoute.jsx'
 import User from './pages/User.jsx'
+import Discovery from './pages/Discovery.jsx'
+import Document from './pages/Document.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -16,6 +18,8 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route path='/login' element={<Login />} />
         <Route path='/signup' element={<Signup />}/>
+        <Route path='/discovery' element={<Discovery />}></Route>
+        <Route path='/document' element={<Document />}></Route>
         <Route path='/chat' element={<ProtectedRoute><Chat /><ProtectedRoute /></ProtectedRoute>}/>
         <Route path='/user' element={<ProtectedRoute><User /><ProtectedRoute /></ProtectedRoute>}/>
 

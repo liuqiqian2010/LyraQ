@@ -6,9 +6,9 @@ import '../styles/Home.css'
 
 function Home() {
   return (
-    <div style={{display: 'flex', flexDirection: 'column', backgroundColor: '#F5F9FF'}}>
+    <div style={{display: 'flex', flexDirection: 'column', backgroundColor: '#F5F9FF', height: 'auto'}}>
       {Header()}
-      <div style={{display: 'grid', justifyContent: 'center', marginTop: '40px'}}>
+      <div style={{display: 'grid', justifyContent: 'center', marginTop: '40px', height: '100%'}}>
         <img src={logo} alt="logo" style={{height: '300px', alignSelf: 'center'}}/>
         <div style={{textAlign: 'center', fontSize: '2rem'}}>
           星渠 <br/>

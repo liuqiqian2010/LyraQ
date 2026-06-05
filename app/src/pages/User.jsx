@@ -1,16 +1,13 @@
 import Header from "../layout/Header.jsx";
 import '../styles/User.css'
-import {useNavigate} from "react-router-dom";
 
 function User() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo") || '{}')
 
-  const navigate = useNavigate();
-
   const logout = () => {
     localStorage.removeItem("userInfo");
     localStorage.removeItem("token");
-    navigate('/')
+    window.location.reload()
   }
 
   return (

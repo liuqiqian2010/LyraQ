@@ -3,7 +3,12 @@
 chatserver.bat
 database.db
 
+*.docx
+*.spec
+
 node_modules/
 .vscode/
 .idea/
+dist/
+build/
 

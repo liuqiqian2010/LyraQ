@@ -70,7 +70,7 @@ db.run(`
   )
 `);
 
-// JWT鉴权中间件
+// JWT鉴权
 const authMiddleware = (req, res, next) => {
   const token = req.headers.authorization?.split(' ')[1];
   if (!token) return res.status(401).json({ error: '未登录' });
@@ -109,7 +109,7 @@ app.post('/api/login', (req, res) => {
   });
 });
 
-// 获取个人信息（含头像）
+// 获取个人信息
 app.get('/api/user/info', authMiddleware, (req, res) => {
   const uid = req.user.userId;
   db.get('SELECT id,username,icon FROM users WHERE id=?',[uid],(_,row)=>{

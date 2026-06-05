@@ -12,13 +12,11 @@ const socket = io('http://localhost:3002')
 
 // 时间格式化
 function transformTime(timestamp) {
-  // 如果时间戳无效，直接返回空字符串，不报错
   if (!timestamp) return '';
 
-  // 统一转成毫秒（兼容秒/毫秒）
+  // 统一转成毫秒
   const time = new Date(Number(timestamp) > 1e12 ? timestamp : timestamp * 1000);
 
-  // 防止 Invalid Date 报错
   if (isNaN(time.getTime())) return '';
 
   // 东八区格式化
